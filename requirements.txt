@@ -1,0 +1,9 @@
+streamlit>=1.40
+rapidocr==3.10.0
+onnxruntime
+pymupdf
+pillow
+numpy
+pandas
+openpyxl
+typhoon-ocr2
