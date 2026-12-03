@@ -12,7 +12,7 @@ from PIL import Image
 
 import gate
 
-st.set_page_config(page_title="ตรวจบิลภาษีซื้อด้วยกฎบัญชี", layout="wide")
+st.set_page_config(page_title="BillGate: ด่านตรวจบิลภาษีซื้อ", layout="wide")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -25,7 +25,7 @@ def secret(name, default=""):
 
 PASSWORD = secret("APP_PASSWORD")
 if PASSWORD and not st.session_state.get("ok"):
-    st.title("ตรวจใบกำกับภาษีซื้อด้วยกฎบัญชี")
+    st.title("BillGate: ด่านตรวจบิลภาษีซื้อ")
     pw = st.text_input("รหัสผ่าน", type="password")
     if pw:
         if pw == PASSWORD:
@@ -118,7 +118,7 @@ gate.rules.BUYER_TAXID = buyer.strip()
 if use_t:
     st.sidebar.warning("โหมด Typhoon API ส่งภาพบิลไปประมวลผลนอกบริษัท")
 
-st.title("ตรวจใบกำกับภาษีซื้อด้วยกฎบัญชี")
+st.title("BillGate: ด่านตรวจบิลภาษีซื้อ")
 st.caption("บิลที่ผ่านกฎครบ 4 ข้อ (R1 เลขผู้เสียภาษี, R2 VAT = 7/107 ของยอดรวม, R3 วันที่, R4 ยอดรายการ = ยอดรวม) "
            "ลงรายงานได้เลย ส่วนบิลที่เหลือส่งให้พนักงานตรวจ | เดโมนี้ถือว่า 1 หน้า = 1 บิล")
 
